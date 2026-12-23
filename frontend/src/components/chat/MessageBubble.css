@@ -1,0 +1,238 @@
+/* Chat Message Bubbles & Inline Draft Action Cards */
+.msg-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.msg-row--user {
+  justify-content: flex-end;
+}
+
+.msg-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.msg-avatar--bot {
+  background: var(--brand-gradient);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(96, 37, 216, 0.22);
+}
+
+.msg-avatar--user {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.msg-bubble {
+  max-width: 680px;
+  border-radius: var(--radius-2xl);
+  padding: 12px 15px;
+}
+
+.msg-bubble--user {
+  background: var(--brand-gradient);
+  color: #ffffff;
+  box-shadow: var(--shadow-xs);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.msg-bubble--assistant {
+  flex: 1;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-xs);
+}
+
+.msg-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.msg-tool-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: var(--text-secondary);
+}
+
+.msg-tool-status--completed {
+  color: var(--success);
+}
+
+.msg-tool-status--pending_approval {
+  color: var(--warn);
+}
+
+.msg-tool-status--failed {
+  color: var(--danger);
+}
+
+.msg-draft-action {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-default);
+  background: var(--bg-elevated);
+}
+
+.msg-draft-action--mail {
+  border-color: var(--mail-border);
+  background: var(--mail-soft);
+}
+
+.msg-draft-action--cal {
+  border-color: var(--cal-border);
+  background: var(--cal-soft);
+}
+
+.msg-draft-action__meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.msg-draft-action__title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.77rem;
+  font-weight: 600;
+}
+
+.msg-draft-action__title--mail {
+  color: var(--mail);
+}
+
+.msg-draft-action__title--cal {
+  color: var(--cal);
+}
+
+.msg-draft-action__sub {
+  margin-top: 2px;
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.msg-footer {
+  margin-top: 8px;
+  padding-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.msg-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0.72;
+  transition: opacity var(--duration-fast) var(--ease-ui);
+}
+
+.msg-bubble:hover .msg-actions {
+  opacity: 1;
+}
+
+/* Email Prompt-Injection Firewall Pills & Security Cards */
+.msg-firewall-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  margin-bottom: 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.71rem;
+  font-weight: 600;
+}
+
+.msg-firewall-pill--clean {
+  background: var(--success-soft);
+  border: 1px solid var(--success-border);
+  color: var(--success);
+}
+
+.msg-firewall-card {
+  margin-bottom: 12px;
+  padding: 11px 13px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--danger-border);
+  background: var(--danger-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.msg-firewall-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.msg-firewall-card__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.79rem;
+  font-weight: 700;
+  color: var(--danger);
+}
+
+.msg-firewall-card__risk {
+  padding: 1px 7px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--danger-border);
+  background: var(--bg-surface);
+  color: var(--danger);
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.msg-firewall-card__body {
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.msg-firewall-card__meta {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.msg-firewall-card__lock {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--warn);
+}

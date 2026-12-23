@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Environment & Secrets
+.env
+backend/.env
+frontend/.env
+*.pem
+*.key
+
+# Node / Vite
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Local data / logs
+*.log
+*.db
+*.sqlite

@@ -1,0 +1,115 @@
+/* Activity, Approval Queue & Notification History Page */
+.approval-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.approval-card {
+  padding: 16px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--warn-border);
+  background: var(--warn-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.approval-card__body {
+  min-width: 0;
+  flex: 1;
+}
+
+.approval-card__pre {
+  margin: 8px 0 0;
+  padding: 10px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-code-block);
+  color: var(--text-code-block);
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  overflow-x: auto;
+}
+
+.approval-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.activity-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.exec-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.exec-card {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--shadow-xs);
+}
+
+.exec-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.exec-card__summary {
+  padding: 10px 12px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.78rem;
+  white-space: pre-wrap;
+  color: var(--text-primary);
+}
+
+.notif-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.notif-card {
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.77rem;
+}
+
+.notif-card--unread {
+  border-color: var(--brand-border);
+  background: var(--bg-active);
+}
+
+@media (max-width: 960px) {
+  .activity-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .approval-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .approval-card__actions {
+    justify-content: flex-end;
+  }
+}

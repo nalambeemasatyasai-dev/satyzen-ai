@@ -1,0 +1,114 @@
+/* Inline Structured Workflow Draft Confirmation Card */
+.wf-draft-card {
+  margin-top: 12px;
+  padding: 15px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--brand-border);
+  background: var(--bg-elevated);
+}
+
+.wf-draft-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.wf-draft-card__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.69rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--brand);
+}
+
+.wf-draft-card__title {
+  margin: 4px 0 2px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.wf-draft-card__desc {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.wf-draft-card__chips {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wf-draft-card__steps {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wf-draft-step {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  font-size: 0.77rem;
+}
+
+.wf-draft-step__left {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.wf-draft-step__num {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-full);
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 0.68rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wf-draft-step__name {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.wf-draft-step__meta {
+  margin-top: 2px;
+  font-size: 0.73rem;
+  color: var(--text-secondary);
+}
+
+.wf-draft-card__footer {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.wf-draft-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

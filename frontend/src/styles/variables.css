@@ -1,0 +1,166 @@
+/* Satyzen AI Design System Tokens — Soft Pastel Lavender, Blue & White (Light) + Deep Indigo Obsidian (Dark) */
+
+:root {
+  color-scheme: light;
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Surfaces matching Login Hero Aesthetic */
+  --bg-canvas: #f6f7fe;
+  --bg-canvas-gradient: radial-gradient(circle at 12% 10%, rgba(221, 214, 254, 0.45), transparent 42%),
+    radial-gradient(circle at 88% 12%, rgba(219, 234, 254, 0.52), transparent 44%),
+    #f6f7fe;
+  --bg-sidebar: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f8f9ff;
+  --bg-subtle: #f1f3fd;
+  --bg-hover: rgba(96, 37, 216, 0.05);
+  --bg-active: #f3f0ff;
+  --bg-header-glass: rgba(255, 255, 255, 0.88);
+  --bg-overlay: rgba(20, 20, 43, 0.42);
+  --bg-code-block: #161826;
+  --text-code-block: #e4e7f5;
+
+  /* Crisp Borders */
+  --border-subtle: #e7e9f5;
+  --border-default: #d8dcf0;
+  --border-strong: #c0c6e2;
+
+  /* Midnight Charcoal Text Hierarchy */
+  --text-primary: #14142b;
+  --text-secondary: #4e536d;
+  --text-muted: #767b96;
+  --text-on-brand: #ffffff;
+
+  /* Purple-to-Indigo Brand Identity matching Satyzen AI Login */
+  --brand: #6025d8;
+  --brand-hover: #5320c0;
+  --brand-vivid: #7c3aed;
+  --brand-gradient: linear-gradient(90deg, #6d28d9 0%, #4f46e5 100%);
+  --brand-gradient-hover: linear-gradient(90deg, #5b21b6 0%, #4338ca 100%);
+  --brand-soft: rgba(96, 37, 216, 0.1);
+  --brand-border: rgba(96, 37, 216, 0.25);
+  --ring-focus: rgba(96, 37, 216, 0.2);
+
+  /* Domain Accents (Calendar Blue & Gmail Rose) */
+  --cal: #0284c7;
+  --cal-hover: #0369a1;
+  --cal-soft: rgba(2, 132, 199, 0.1);
+  --cal-border: rgba(2, 132, 199, 0.28);
+
+  --mail: #e23744;
+  --mail-soft: rgba(226, 55, 68, 0.09);
+  --mail-border: rgba(226, 55, 68, 0.26);
+
+  /* Semantic Status */
+  --success: #059669;
+  --success-hover: #047857;
+  --success-soft: rgba(5, 150, 105, 0.1);
+  --success-border: rgba(5, 150, 105, 0.26);
+
+  --warn: #d97706;
+  --warn-soft: rgba(217, 119, 6, 0.1);
+  --warn-border: rgba(217, 119, 6, 0.28);
+
+  --danger: #e11d48;
+  --danger-hover: #be123c;
+  --danger-soft: rgba(225, 29, 72, 0.09);
+  --danger-border: rgba(225, 29, 72, 0.26);
+
+  /* Luminous Consumer Card Elevation Shadows */
+  --shadow-xs: 0 2px 6px rgba(79, 70, 229, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --shadow-sm: 0 6px 20px -4px rgba(79, 70, 229, 0.1), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 14px 36px -8px rgba(79, 70, 229, 0.14), 0 4px 12px rgba(15, 23, 42, 0.05);
+  --shadow-popup: 0 24px 56px -12px rgba(79, 70, 229, 0.2), 0 0 0 1px rgba(79, 70, 229, 0.08);
+
+  /* Spacing & Radii */
+  --radius-sm: 7px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 18px;
+  --radius-2xl: 22px;
+  --radius-full: 9999px;
+
+  /* Timing */
+  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 220ms;
+
+  /* Z-index layers */
+  --z-header: 20;
+  --z-popover: 35;
+  --z-popup-composer: 45;
+  --z-modal: 60;
+  --z-palette: 70;
+  --z-toast: 80;
+
+  /* Scrollbars */
+  --scrollbar-thumb: rgba(118, 123, 150, 0.28);
+  --scrollbar-thumb-hover: rgba(118, 123, 150, 0.5);
+}
+
+html.dark {
+  color-scheme: dark;
+
+  --bg-canvas: #0c0e1a;
+  --bg-canvas-gradient: radial-gradient(circle at 12% 10%, rgba(109, 40, 217, 0.16), transparent 44%),
+    radial-gradient(circle at 88% 12%, rgba(59, 130, 246, 0.14), transparent 46%),
+    #0c0e1a;
+  --bg-sidebar: #111323;
+  --bg-surface: #171a2d;
+  --bg-elevated: #1e2238;
+  --bg-subtle: #252a44;
+  --bg-hover: rgba(167, 139, 250, 0.08);
+  --bg-active: rgba(124, 58, 237, 0.2);
+  --bg-header-glass: rgba(17, 19, 35, 0.86);
+  --bg-overlay: rgba(5, 6, 14, 0.72);
+  --bg-code-block: #0b0d17;
+  --text-code-block: #e4e7f5;
+
+  --border-subtle: #262b45;
+  --border-default: #33395a;
+  --border-strong: #464e78;
+
+  --text-primary: #f4f5fc;
+  --text-secondary: #b4b9d4;
+  --text-muted: #848aad;
+
+  --brand: #8b5cf6;
+  --brand-hover: #a78bfa;
+  --brand-vivid: #a78bfa;
+  --brand-gradient: linear-gradient(90deg, #7c3aed 0%, #4f46e5 100%);
+  --brand-gradient-hover: linear-gradient(90deg, #8b5cf6 0%, #6366f1 100%);
+  --brand-soft: rgba(139, 92, 246, 0.16);
+  --brand-border: rgba(167, 139, 250, 0.34);
+  --ring-focus: rgba(139, 92, 246, 0.34);
+
+  --cal: #38bdf8;
+  --cal-hover: #0ea5e9;
+  --cal-soft: rgba(56, 189, 248, 0.14);
+  --cal-border: rgba(56, 189, 248, 0.32);
+
+  --mail: #fb7185;
+  --mail-soft: rgba(251, 113, 133, 0.14);
+  --mail-border: rgba(251, 113, 133, 0.32);
+
+  --success: #34d399;
+  --success-hover: #10b981;
+  --success-soft: rgba(52, 211, 153, 0.13);
+  --success-border: rgba(52, 211, 153, 0.3);
+
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.13);
+  --warn-border: rgba(251, 191, 36, 0.32);
+
+  --danger: #fb7185;
+  --danger-hover: #f43f5e;
+  --danger-soft: rgba(251, 113, 133, 0.14);
+  --danger-border: rgba(251, 113, 133, 0.32);
+
+  --shadow-xs: 0 2px 6px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.42);
+  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.54);
+  --shadow-popup: 0 24px 64px -12px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(167, 139, 250, 0.14);
+}

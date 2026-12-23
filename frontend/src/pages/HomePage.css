@@ -1,0 +1,320 @@
+/* Satyzen AI Home Workspace — ChatGPT-Style Centered Prompt Stage with Moonlit Lavender-Blue Backdrop */
+
+.home-stage {
+  position: relative;
+  min-height: 100%;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: clamp(56px, 11vh, 110px) 24px 48px;
+  /* Soft twilight moonlit lavender-blue dusk backdrop in Light theme */
+  background: linear-gradient(160deg, #1b1e46 0%, #24295c 46%, #1c3164 100%);
+  color: #f4f5ff;
+}
+
+html.dark .home-stage {
+  /* Deeper midnight moonlit lavender-blue canvas in Dark theme */
+  background: linear-gradient(160deg, #090b1d 0%, #12173a 48%, #14224a 100%);
+}
+
+/* Atmospheric Lunar Glow & Starfield */
+.home-sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.home-sky__nebula {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(64px);
+}
+
+.home-sky__nebula--one {
+  top: -12%;
+  right: 8%;
+  width: 460px;
+  height: 460px;
+  background: radial-gradient(circle, rgba(167, 139, 250, 0.34) 0%, rgba(99, 102, 241, 0.14) 52%, transparent 72%);
+}
+
+.home-sky__nebula--two {
+  bottom: -14%;
+  left: 6%;
+  width: 440px;
+  height: 440px;
+  background: radial-gradient(circle, rgba(96, 165, 250, 0.24) 0%, rgba(124, 58, 237, 0.12) 52%, transparent 74%);
+}
+
+.home-sky__stars {
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(1.3px 1.3px at 14% 22%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1.5px 1.5px at 26% 14%, rgba(221, 214, 254, 0.85), transparent),
+    radial-gradient(1.1px 1.1px at 42% 9%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1.6px 1.6px at 66% 18%, rgba(191, 219, 254, 0.85), transparent),
+    radial-gradient(1.2px 1.2px at 84% 38%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.4px 1.4px at 19% 68%, rgba(221, 214, 254, 0.72), transparent),
+    radial-gradient(1.2px 1.2px at 76% 74%, rgba(191, 219, 254, 0.65), transparent),
+    radial-gradient(1.3px 1.3px at 91% 16%, rgba(255, 255, 255, 0.75), transparent);
+}
+
+.home-moon {
+  position: absolute;
+  top: clamp(22px, 5vh, 44px);
+  right: clamp(24px, 6vw, 72px);
+  width: 84px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-moon__halo {
+  position: absolute;
+  inset: -24px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(221, 214, 254, 0.28) 0%, rgba(147, 197, 253, 0.12) 48%, transparent 72%);
+}
+
+.home-moon__crescent {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  filter: drop-shadow(0 0 18px rgba(196, 181, 253, 0.55));
+}
+
+/* Centered ChatGPT Prompt Column */
+.home-center {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 740px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.home-greeting-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.home-brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 12px 4px 6px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(196, 181, 253, 0.28);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #ede9fe;
+}
+
+.home-mascot-wrap {
+  margin-top: 4px;
+}
+
+.home-mascot-ring {
+  width: 72px;
+  height: 72px;
+  border-radius: 22px;
+  padding: 2px;
+  background: linear-gradient(135deg, rgba(196, 181, 253, 0.75) 0%, rgba(125, 211, 252, 0.7) 100%);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.42), 0 0 28px rgba(139, 92, 246, 0.35);
+  overflow: hidden;
+}
+
+.home-mascot-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  object-fit: cover;
+  object-position: 27% 43%;
+  transform: scale(1.22);
+  display: block;
+}
+
+.home-title {
+  margin: 4px 0 0;
+  font-size: clamp(1.55rem, 2.9vw, 2.15rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.18;
+  color: #ffffff;
+  text-shadow: 0 2px 16px rgba(15, 23, 42, 0.35);
+}
+
+.home-subtitle {
+  margin: 0;
+  max-width: 560px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: rgba(226, 232, 255, 0.8);
+}
+
+/* ChatGPT-Style Prominent Composer Card */
+.home-composer {
+  width: 100%;
+  border-radius: 24px;
+  padding: 16px 16px 12px 20px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 22px 54px -14px rgba(10, 12, 34, 0.55), 0 0 0 1px rgba(167, 139, 250, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: box-shadow var(--duration-fast) var(--ease-ui),
+    border-color var(--duration-fast) var(--ease-ui),
+    transform var(--duration-fast) var(--ease-ui);
+}
+
+.home-composer:focus-within {
+  border-color: #c4b5fd;
+  box-shadow: 0 26px 60px -12px rgba(10, 12, 34, 0.62), 0 0 0 4px rgba(139, 92, 246, 0.35);
+}
+
+html.dark .home-composer {
+  background: rgba(20, 24, 52, 0.88);
+  backdrop-filter: blur(16px);
+  border-color: rgba(167, 139, 250, 0.26);
+  box-shadow: 0 24px 58px -12px rgba(3, 5, 18, 0.78);
+}
+
+html.dark .home-composer:focus-within {
+  border-color: rgba(167, 139, 250, 0.55);
+  box-shadow: 0 26px 64px -12px rgba(3, 5, 18, 0.85), 0 0 0 3px rgba(139, 92, 246, 0.28);
+}
+
+.home-composer__textarea {
+  width: 100%;
+  border: none;
+  background: transparent;
+  resize: none;
+  padding: 2px 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: #14142b;
+  outline: none;
+  min-height: 54px;
+  max-height: 160px;
+}
+
+.home-composer__textarea::placeholder {
+  color: #6b7190;
+}
+
+html.dark .home-composer__textarea {
+  color: #f4f5fc;
+}
+
+html.dark .home-composer__textarea::placeholder {
+  color: #8f96bd;
+}
+
+.home-composer__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.home-composer__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: #6b7190;
+}
+
+html.dark .home-composer__hint {
+  color: #8f96bd;
+}
+
+.home-composer__send {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 6px 0 14px;
+  border: none;
+  border-radius: var(--radius-full);
+  background: var(--brand-gradient);
+  color: #ffffff;
+  font-size: 0.79rem;
+  font-weight: 600;
+  box-shadow: 0 6px 18px -4px rgba(96, 37, 216, 0.5);
+  transition: transform var(--duration-fast) var(--ease-ui),
+    box-shadow var(--duration-fast) var(--ease-ui),
+    opacity var(--duration-fast) var(--ease-ui),
+    background var(--duration-fast) var(--ease-ui);
+}
+
+.home-composer__send:hover:not(:disabled) {
+  background: var(--brand-gradient-hover);
+  box-shadow: 0 8px 22px -4px rgba(79, 70, 229, 0.58);
+  transform: translateY(-1px);
+}
+
+.home-composer__send:disabled {
+  opacity: 0.42;
+  box-shadow: none;
+}
+
+.home-composer__send-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .home-stage {
+    padding: 28px 16px 32px;
+  }
+
+  .home-moon {
+    width: 56px;
+    height: 56px;
+    top: 14px;
+    right: 14px;
+    opacity: 0.72;
+  }
+
+  .home-moon__crescent {
+    width: 46px;
+    height: 46px;
+  }
+
+  .home-composer {
+    padding: 13px 13px 10px 15px;
+    border-radius: 20px;
+  }
+
+  .home-composer__hint {
+    display: none;
+  }
+
+  .home-composer__footer {
+    justify-content: flex-end;
+  }
+}
