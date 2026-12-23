@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
-import { Bot, Calendar, Check, Copy, Mail, RefreshCw, Wrench } from "lucide-react";
+import { Bot, Calendar, Check, Copy, Mail, RefreshCw, User as UserIcon, Wrench } from "lucide-react";
 import { EmailFirewallAlert } from "./EmailFirewallAlert.jsx";
 import { WorkflowDraftCard } from "./WorkflowDraftCard.jsx";
 import "./MessageBubble.css";

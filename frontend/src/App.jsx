@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { AppShell } from "./components/layout/AppShell.jsx";
 import { CommandPalette } from "./components/ui/CommandPalette.jsx";
+import { ErrorBoundary } from "./components/ui/ErrorBoundary.jsx";
 import {
   LiveAlertTray,
   playSoftAlertChime,
@@ -335,23 +336,25 @@ function SatyzenWorkspace() {
         onEnableDesktopPopups={handleEnableDesktopPopups}
         onOpenPalette={() => setPaletteOpen(true)}
       >
-        {activeTab === "home" && (
-          <HomePage onLaunchPrompt={handleLaunchPromptFromHome} />
-        )}
-        {activeTab === "chat" && (
-          <ChatPage
-            onWorkflowChanged={refreshCounts}
-            onTasksChanged={() => setTasksVersion((v) => v + 1)}
-            pendingPrompt={pendingChatPrompt}
-            onPendingPromptConsumed={() => setPendingChatPrompt(null)}
-            newChatSignal={newChatSignal}
-          />
-        )}
-        {activeTab === "workflows" && <WorkflowsPage onActivityChanged={refreshCounts} />}
-        {activeTab === "tasks" && <TasksPage refreshTrigger={tasksVersion} />}
-        {activeTab === "integrations" && <IntegrationsPage />}
-        {activeTab === "activity" && <ActivityPage onCountsUpdated={refreshCounts} />}
-        {activeTab === "settings" && <SettingsPage />}
+        <ErrorBoundary key={activeTab}>
+          {activeTab === "home" && (
+            <HomePage onLaunchPrompt={handleLaunchPromptFromHome} />
+          )}
+          {activeTab === "chat" && (
+            <ChatPage
+              onWorkflowChanged={refreshCounts}
+              onTasksChanged={() => setTasksVersion((v) => v + 1)}
+              pendingPrompt={pendingChatPrompt}
+              onPendingPromptConsumed={() => setPendingChatPrompt(null)}
+              newChatSignal={newChatSignal}
+            />
+          )}
+          {activeTab === "workflows" && <WorkflowsPage onActivityChanged={refreshCounts} />}
+          {activeTab === "tasks" && <TasksPage refreshTrigger={tasksVersion} />}
+          {activeTab === "integrations" && <IntegrationsPage />}
+          {activeTab === "activity" && <ActivityPage onCountsUpdated={refreshCounts} />}
+          {activeTab === "settings" && <SettingsPage />}
+        </ErrorBoundary>
       </AppShell>
 
       <LiveAlertTray
@@ -384,7 +387,9 @@ export default function App() {
     <ThemeProvider>
       <ToastProvider>
         <AuthProvider>
-          <SatyzenWorkspace />
+          <ErrorBoundary>
+            <SatyzenWorkspace />
+          </ErrorBoundary>
         </AuthProvider>
       </ToastProvider>
     </ThemeProvider>

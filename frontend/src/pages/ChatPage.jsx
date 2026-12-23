@@ -114,6 +114,8 @@ export function ChatPage({
   const abortRef = useRef(null);
   const bottomRef = useRef(null);
   const fileInputRef = useRef(null);
+  const sendingLockRef = useRef(false);
+  const lastDispatchedPendingRef = useRef(null);
 
   const loadConversations = useCallback(async () => {
     try {
@@ -407,43 +409,50 @@ export function ChatPage({
   const handleSend = useCallback(
     async (promptOverride) => {
       const text = (promptOverride ?? input).trim();
-      if (!text || streaming) return;
+      if (!text || streaming || sendingLockRef.current) return;
+      sendingLockRef.current = true;
 
       let convId = activeConvId;
-      if (!convId || promptOverride) {
-        // When launching from Home chip or fresh state with no active conversation, ensure valid target
-        if (!convId) {
-          const conv = await apiRequest("/chat/conversations", {
-            method: "POST",
-            body: JSON.stringify({ title: "New Conversation", model_name: selectedModel || undefined }),
-          });
-          setConversations((prev) => [conv, ...prev]);
-          convId = conv.id;
-          setActiveConvId(convId);
+      try {
+        if (!convId || promptOverride) {
+          // When launching from Home chip or fresh state with no active conversation, ensure valid target
+          if (!convId) {
+            const conv = await apiRequest("/chat/conversations", {
+              method: "POST",
+              body: JSON.stringify({ title: "New Conversation", model_name: selectedModel || undefined }),
+            });
+            setConversations((prev) => [conv, ...prev]);
+            convId = conv.id;
+            setActiveConvId(convId);
+          }
         }
+
+        const optimisticUser = {
+          id: `temp-${Date.now()}`,
+          conversation_id: convId,
+          role: "user",
+          content: attachment ? `${text}\n\n[Attached: ${attachment.name}]` : text,
+          created_at: new Date().toISOString(),
+        };
+        setMessages((prev) => [...prev, optimisticUser]);
+        if (!promptOverride) setInput("");
+
+        const bodyPayload = {
+          message: text,
+          model: selectedModel || undefined,
+          enable_tools: true,
+          attachment_text: attachment?.text || null,
+          attachment_name: attachment?.name || null,
+          active_email_draft: composeOpen && composeDraft ? composeDraft : null,
+          active_calendar_draft: calendarOpen && calendarDraft ? calendarDraft : null,
+        };
+        setAttachment(null);
+        await runStream(convId, `/chat/conversations/${convId}/stream`, bodyPayload);
+      } catch (err) {
+        pushToast(err instanceof Error ? err.message : "Failed to send message", "error");
+      } finally {
+        sendingLockRef.current = false;
       }
-
-      const optimisticUser = {
-        id: `temp-${Date.now()}`,
-        conversation_id: convId,
-        role: "user",
-        content: attachment ? `${text}\n\n[Attached: ${attachment.name}]` : text,
-        created_at: new Date().toISOString(),
-      };
-      setMessages((prev) => [...prev, optimisticUser]);
-      if (!promptOverride) setInput("");
-
-      const bodyPayload = {
-        message: text,
-        model: selectedModel || undefined,
-        enable_tools: true,
-        attachment_text: attachment?.text || null,
-        attachment_name: attachment?.name || null,
-        active_email_draft: composeOpen && composeDraft ? composeDraft : null,
-        active_calendar_draft: calendarOpen && calendarDraft ? calendarDraft : null,
-      };
-      setAttachment(null);
-      await runStream(convId, `/chat/conversations/${convId}/stream`, bodyPayload);
     },
     [
       activeConvId,
@@ -453,6 +462,7 @@ export function ChatPage({
       composeDraft,
       composeOpen,
       input,
+      pushToast,
       runStream,
       selectedModel,
       streaming,
@@ -460,11 +470,17 @@ export function ChatPage({
   );
 
   useEffect(() => {
-    if (pendingPrompt && !streaming) {
-      const toSend = pendingPrompt;
-      onPendingPromptConsumed?.();
-      handleSend(toSend);
+    if (!pendingPrompt) {
+      lastDispatchedPendingRef.current = null;
+      return;
     }
+    if (streaming || sendingLockRef.current || lastDispatchedPendingRef.current === pendingPrompt) {
+      return;
+    }
+    lastDispatchedPendingRef.current = pendingPrompt;
+    const toSend = pendingPrompt;
+    onPendingPromptConsumed?.();
+    handleSend(toSend);
   }, [pendingPrompt, streaming, onPendingPromptConsumed, handleSend]);
 
   const handleRegenerate = async () => {

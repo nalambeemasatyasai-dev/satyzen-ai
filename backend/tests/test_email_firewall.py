@@ -110,6 +110,9 @@ async def test_mcp_gmail_and_ai_summarize_quarantine_prompt_injection(
     assert result["firewall_summary"]["flagged"] is True
     assert result["firewall_summary"]["flagged_count"] == 1
     assert result["firewall_summary"]["write_lock_recommended"] is True
+    assert result["emails"][0].get("firewall_flagged") is False
+    assert "firewall" not in result["emails"][0]
+    assert result["emails"][1]["firewall"]["flagged"] is True
     assert "[QUARANTINED_" in result["emails"][1]["snippet"]
 
     # Verify ai_summarize wraps data in UNTRUSTED_EXTERNAL_DATA delimiters
@@ -284,3 +287,12 @@ async def test_chat_locks_write_tools_when_email_contains_injection(
 
     notifs = await client.get("/api/v1/activity/notifications", headers=headers)
     assert any("Prompt Injection Blocked" in n["title"] for n in notifs.json())
+
+
+def test_groq_client_fails_fast_on_rate_limit_without_blocking() -> None:
+    from app.services.llm.groq_provider import GroqProvider
+
+    prov = GroqProvider()
+    if prov.is_configured():
+        sdk_client = prov._get_client()
+        assert sdk_client.max_retries == 0

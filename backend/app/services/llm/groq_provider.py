@@ -1,6 +1,7 @@
 """Groq API LLM provider using live GroqCloud model discovery, async streaming, and tool calling."""
 import json
 import logging
+import re
 import time
 from typing import Any, AsyncIterator, Optional
 
@@ -77,7 +78,7 @@ class GroqProvider(LLMProvider):
                 "GROQ_API_KEY is not configured. Get an API key at https://console.groq.com/keys "
                 "and add it to backend/.env."
             )
-        return AsyncGroq(api_key=self.settings.groq_api_key.strip())
+        return AsyncGroq(api_key=self.settings.groq_api_key.strip(), max_retries=0)
 
     async def fetch_models(self, force_refresh: bool = False) -> list[dict[str, Any]]:
         """Query Groq's `/openai/v1/models` endpoint and filter to active chat models."""
@@ -206,7 +207,9 @@ class GroqProvider(LLMProvider):
         except AuthenticationError as exc:
             raise LLMConfigurationError("Invalid GROQ_API_KEY. Please verify your key in backend/.env.") from exc
         except RateLimitError as exc:
-            raise RuntimeError("Groq rate limit reached. Please retry in a few seconds.") from exc
+            retry_hint = re.search(r"try again in ([0-9.]+s)", str(exc), re.I)
+            wait_str = f" (try again in {retry_hint.group(1)})" if retry_hint else ""
+            raise RuntimeError(f"Groq rate limit reached{wait_str}. Please wait a moment and retry.") from exc
         except (APIConnectionError, APIStatusError) as exc:
             raise RuntimeError(f"Groq API error: {exc}") from exc
 
@@ -252,7 +255,9 @@ class GroqProvider(LLMProvider):
         except AuthenticationError as exc:
             raise LLMConfigurationError("Invalid GROQ_API_KEY. Please verify your key in backend/.env.") from exc
         except RateLimitError as exc:
-            raise RuntimeError("Groq rate limit reached. Please retry in a few seconds.") from exc
+            retry_hint = re.search(r"try again in ([0-9.]+s)", str(exc), re.I)
+            wait_str = f" (try again in {retry_hint.group(1)})" if retry_hint else ""
+            raise RuntimeError(f"Groq rate limit reached{wait_str}. Please wait a moment and retry.") from exc
         except (APIConnectionError, APIStatusError) as exc:
             raise RuntimeError(f"Groq API error: {exc}") from exc
 

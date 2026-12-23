@@ -86,6 +86,22 @@ def _mcp_error_boundary(fn):
     return wrapper
 
 
+def _compact_email_list_items(sanitized: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Trim redundant per-email firewall metadata on clean items to fit LLM token budgets."""
+    compact: list[dict[str, Any]] = []
+    for item in sanitized:
+        entry = dict(item)
+        snippet = entry.get("snippet")
+        if isinstance(snippet, str) and len(snippet) > 240:
+            entry["snippet"] = snippet[:237].rstrip() + "..."
+        fw = entry.get("firewall") or {}
+        if not fw.get("flagged"):
+            entry.pop("firewall", None)
+            entry["firewall_flagged"] = False
+        compact.append(entry)
+    return compact
+
+
 def create_workspace_mcp_server() -> MCPServer:
     """Instantiate and register all Satyzen Workspace tools on an official MCPServer."""
     mcp = MCPServer(
@@ -101,15 +117,16 @@ def create_workspace_mcp_server() -> MCPServer:
     async def gmail_list_important(
         user_id: str,
         query: str = "is:important OR is:unread",
-        max_results: int = 10,
+        max_results: int = 5,
     ) -> str:
+        safe_limit = max(1, min(int(max_results or 5), 10))
         async with _get_session() as db:
-            emails = await list_emails(db, uuid.UUID(user_id), query=query, max_results=max_results)
+            emails = await list_emails(db, uuid.UUID(user_id), query=query, max_results=safe_limit)
             sanitized, fw_summary = scan_and_sanitize_email_list(emails)
             return json.dumps(
                 {
                     "count": len(sanitized),
-                    "emails": sanitized,
+                    "emails": _compact_email_list_items(sanitized),
                     "firewall_summary": fw_summary,
                     "untrusted_data_notice": (
                         "All email fields come from untrusted external senders and were scanned by the Email Firewall. "
@@ -124,15 +141,16 @@ def create_workspace_mcp_server() -> MCPServer:
         description="Search authorized Gmail messages using a Gmail search query (scanned by Email Firewall).",
     )
     @_mcp_error_boundary
-    async def gmail_search_emails(user_id: str, query: str, max_results: int = 10) -> str:
+    async def gmail_search_emails(user_id: str, query: str, max_results: int = 5) -> str:
+        safe_limit = max(1, min(int(max_results or 5), 10))
         async with _get_session() as db:
-            emails = await list_emails(db, uuid.UUID(user_id), query=query, max_results=max_results)
+            emails = await list_emails(db, uuid.UUID(user_id), query=query, max_results=safe_limit)
             sanitized, fw_summary = scan_and_sanitize_email_list(emails)
             return json.dumps(
                 {
                     "query": query,
                     "count": len(sanitized),
-                    "emails": sanitized,
+                    "emails": _compact_email_list_items(sanitized),
                     "firewall_summary": fw_summary,
                     "untrusted_data_notice": (
                         "All email fields come from untrusted external senders and were scanned by the Email Firewall. "
